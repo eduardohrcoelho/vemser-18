@@ -1,0 +1,43 @@
+Nome: Eduardo Henrique Ribeiro Coelho
+Data: 26/10/2026
+
+Sequência cronologica de comandos executados:
+
+# Baixando a imagem do repositório Docker
+docker pull docker/welcome-to-docker
+
+# Iniciando um novo container rodando em segundo plano, nomeando e redirecionando o tráfego da porta 80
+docker run --detach --name welcome --publish 8083:80 docker/welcome-to-docker
+
+# Forçando a parada e deletando o container "welcome"
+docker rm --force welcome
+
+# Clonando o código-fonte da aplicação de tarefas
+git clone https://github.com/docker/getting-started-todo-app
+
+# Navegando para dentro da pasta do projeto baixada
+cd getting-started-todo-app
+
+# Lendo o arquivo, construindo imagens e subindo serviços atrelados em segundo plano
+docker compose up --build --detach
+
+# Verificando lista de containers gerados pelo compose 
+docker compose ps
+
+# Construindo uma imagem personalizada na pasta atual
+docker build --tag eduardohrcoelho/getting-started-todo-app .
+
+# Roda o container "todo" em background usando a imagem gerada anteriormente, mapeando a porta interna 3000 para a 8083
+docker run --detach --name todo --publish 8083:3000 eduardohrcoelho/getting-started-todo-app
+
+# Autenticando o login com as credenciais da minha conta Docker Hub
+docker login
+
+# Subindo a imagem local para o meu repositório público 
+docker push eduardohrcoelho/getting-started-todo-app
+
+# Forçando o encerramento e a exclusão do container isolado
+docker rm --force todo
+
+# Desligando toda a pilha de containers e redes criada pelo compose
+docker compose down --volumes
