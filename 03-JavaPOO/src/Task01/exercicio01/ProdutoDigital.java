@@ -1,4 +1,4 @@
-package exercicio01;
+package Task01.exercicio01;
 
 public class ProdutoDigital extends Produto{
     private double tamanhoArquivoMB;

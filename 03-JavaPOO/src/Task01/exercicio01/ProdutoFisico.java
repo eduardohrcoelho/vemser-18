@@ -1,4 +1,4 @@
-package exercicio01;
+package Task01.exercicio01;
 
 public class ProdutoFisico extends Produto{
     private double peso;
