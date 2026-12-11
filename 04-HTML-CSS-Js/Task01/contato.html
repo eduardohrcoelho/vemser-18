@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Solicite sua cotação de plano de saúde ou registre um atendimento acessível na VidaPlena Saúde."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Cotação e Atendimento — VidaPlena Saúde</title>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o conteúdo principal
+    </a>
+
+    <header class="container">
+      <nav aria-label="Menu principal">
+        <a href="./index.html" class="logo">
+          <img
+            src="./img/logo.svg"
+            alt=""
+            width="48"
+            height="48"
+          />
+          VidaPlena Saúde
+        </a>
+
+        <a href="./index.html">Início</a>
+        <a href="./planos.html">Planos e Carências</a>
+        <a href="./contato.html" aria-current="page">Cotação e Atendimento</a>
+      </nav>
+
+      <div class="barra-acessibilidade" role="region" aria-label="Controles de acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">
+          A+
+        </button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">
+          A-
+        </button>
+        <button type="button" id="btn-alto-contraste" aria-pressed="false">
+          Alto Contraste
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="container">
+      <section aria-labelledby="titulo-contato">
+        <h1 id="titulo-contato">Solicitação de Cotação e Atendimento</h1>
+        <p>
+          Preencha os campos obrigatórios abaixo para receber sua proposta ou falar com nossa
+          equipe de suporte.
+        </p>
+
+        <p id="feedback-formulario" class="feedback-formulario" role="status" aria-live="polite" hidden></p>
+
+        <form id="form-atendimento" aria-labelledby="titulo-form" novalidate>
+          <h2 id="titulo-form">Dados da Solicitação</h2>
+
+          <fieldset>
+            <legend>1. Identificação do Titular</legend>
+
+            <label for="nome">Nome completo (obrigatório):</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              autocomplete="name"
+              minlength="3"
+              placeholder="Digite seu nome completo"
+              required
+              aria-required="true"
+              aria-describedby="dica-nome erro-nome"
+            />
+            <small id="dica-nome" class="dica-campo">Informe nome e sobrenome sem abreviações.</small>
+            <small id="erro-nome" class="erro-campo" role="alert"></small>
+
+            <label for="email">E-mail (obrigatório):</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="nome@exemplo.com.br"
+              required
+              aria-required="true"
+              aria-describedby="dica-email erro-email"
+            />
+            <small id="dica-email" class="dica-campo">Enviaremos a proposta detalhada para este endereço.</small>
+            <small id="erro-email" class="erro-campo" role="alert"></small>
+
+            <label for="telefone">Telefone ou WhatsApp com DDD (obrigatório):</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              autocomplete="tel"
+              inputmode="tel"
+              pattern="[\d\s\(\)\-\+]{10,16}"
+              placeholder="(31) 99999-9999"
+              required
+              aria-required="true"
+              aria-describedby="dica-telefone erro-telefone"
+            />
+            <small id="dica-telefone" class="dica-campo">Inclua o código DDD (10 ou 11 dígitos).</small>
+            <small id="erro-telefone" class="erro-campo" role="alert"></small>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Tipo de Atendimento</legend>
+
+            <label class="opcao-radio" for="tipo-cotacao">
+              <input type="radio" id="tipo-cotacao" name="tipo_atendimento" value="cotacao" checked />
+              Solicitar cotação de plano
+            </label>
+
+            <label class="opcao-radio" for="tipo-duvida">
+              <input type="radio" id="tipo-duvida" name="tipo_atendimento" value="duvida" />
+              Dúvida sobre carências e rede credenciada
+            </label>
+
+            <label class="opcao-radio" for="tipo-ouvidoria">
+              <input type="radio" id="tipo-ouvidoria" name="tipo_atendimento" value="ouvidoria" />
+              Ouvidoria / Atendimento prioritário
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Modalidade e Mensagem</legend>
+
+            <label for="modalidade">Modalidade de interesse (obrigatório):</label>
+            <select
+              id="modalidade"
+              name="modalidade"
+              required
+              aria-required="true"
+              aria-describedby="erro-modalidade"
+            >
+              <option value="">Selecione uma opção</option>
+              <option value="individual">Plano Essencial Individual</option>
+              <option value="familiar">Plano Proteção Familiar</option>
+              <option value="empresarial">Plano Corporativo Empresarial</option>
+            </select>
+            <small id="erro-modalidade" class="erro-campo" role="alert"></small>
+
+            <label for="mensagem">Observações ou quantidade de beneficiários (obrigatório):</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="4"
+              minlength="10"
+              placeholder="Informe as idades dos beneficiários ou sua dúvida..."
+              required
+              aria-required="true"
+              aria-describedby="dica-mensagem erro-mensagem"
+            ></textarea>
+            <small id="dica-mensagem" class="dica-campo">Mínimo de 10 caracteres.</small>
+            <small id="erro-mensagem" class="erro-campo" role="alert"></small>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primario">Enviar Solicitação</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="container">
+      <p>
+        Ouvidoria: 0800 777 1234 (Seg. a Sex., 8h às 18h) • Emergência 24h: 0800 777 0000
+      </p>
+      <small>
+        &copy; 2026 - <span id="ano-atual"></span> VidaPlena Saúde. Todos os direitos reservados.
+      </small>
+    </footer>
+
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>

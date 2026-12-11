@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compare os planos Individual, Familiar e Empresarial da VidaPlena Saúde e consulte os prazos de carência."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Planos e Carências — VidaPlena Saúde</title>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o conteúdo principal
+    </a>
+
+    <header class="container">
+      <nav aria-label="Menu principal">
+        <a href="./index.html" class="logo">
+          <img
+            src="./img/logo.svg"
+            alt=""
+            width="48"
+            height="48"
+          />
+          VidaPlena Saúde
+        </a>
+
+        <a href="./index.html">Início</a>
+        <a href="./planos.html" aria-current="page">Planos e Carências</a>
+        <a href="./contato.html">Cotação e Atendimento</a>
+      </nav>
+
+      <div class="barra-acessibilidade" role="region" aria-label="Controles de acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">
+          A+
+        </button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">
+          A-
+        </button>
+        <button type="button" id="btn-alto-contraste" aria-pressed="false">
+          Alto Contraste
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="container">
+      <section aria-labelledby="titulo-planos">
+        <h1 id="titulo-planos">Planos de Saúde e Prazos de Carência</h1>
+        <p>
+          Escolha a modalidade ideal para o seu perfil e confira os prazos máximos regulamentados
+          pela ANS para cada tipo de procedimento médico.
+        </p>
+      </section>
+
+      <section class="secao-cards" aria-labelledby="titulo-modalidades">
+        <h2 id="titulo-modalidades">Modalidades Disponíveis</h2>
+
+        <article class="card">
+          <h3>Plano Essencial Individual</h3>
+          <p>
+            Cobertura ambulatorial e hospitalar com consultas em todas as especialidades, exames
+            laboratoriais e telemedicina 24h a partir de R$ 249,90/mês.
+          </p>
+          <a href="./contato.html" class="btn btn-primario">Cotar Plano Individual</a>
+        </article>
+
+        <article class="card">
+          <h3>Plano Proteção Familiar</h3>
+          <p>
+            Inclusão de cônjuge e dependentes com desconto progressivo de até 18% na mensalidade e
+            acompanhamento preventivo integrado.
+          </p>
+          <a href="./contato.html" class="btn btn-primario">Cotar Plano Familiar</a>
+        </article>
+
+        <article class="card">
+          <h3>Plano Corporativo Empresarial</h3>
+          <p>
+            Contratação a partir de 2 vidas via CNPJ, com gestão digital de beneficiários e
+            possibilidade de redução ou isenção de carência.
+          </p>
+          <a href="./contato.html" class="btn btn-primario">Cotar Plano Empresarial</a>
+        </article>
+      </section>
+
+      <section aria-labelledby="titulo-carencias">
+        <h2 id="titulo-carencias">Tabela de Prazos de Carência e Coberturas</h2>
+        <p>
+          Os prazos abaixo são contados a partir da assinatura e vigência do contrato:
+        </p>
+
+        <table class="tabela-carencias">
+          <caption>
+            Prazos máximos de carência por grupo de procedimento e modalidade de contratação
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Grupo de Procedimento</th>
+              <th scope="col">Prazo de Carência</th>
+              <th scope="col">Individual / Familiar</th>
+              <th scope="col">Empresarial (30+ vidas)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Urgência e Emergência</th>
+              <td>24 horas</td>
+              <td>Cobertura integral</td>
+              <td>Isento (imediato)</td>
+            </tr>
+            <tr>
+              <th scope="row">Consultas médicas e exames laboratoriais simples</th>
+              <td>30 dias</td>
+              <td>Cobertura integral</td>
+              <td>Isento (imediato)</td>
+            </tr>
+            <tr>
+              <th scope="row">Exames de imagem de alta complexidade</th>
+              <td>90 dias</td>
+              <td>Cobertura integral</td>
+              <td>Isento (imediato)</td>
+            </tr>
+            <tr>
+              <th scope="row">Internações hospitalares clínicas e cirúrgicas</th>
+              <td>180 dias</td>
+              <td>Cobertura integral</td>
+              <td>Isento (imediato)</td>
+            </tr>
+            <tr>
+              <th scope="row">Partos a termo</th>
+              <td>300 dias</td>
+              <td>Cobertura integral</td>
+              <td>Isento (imediato)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="container">
+      <p>
+        Ouvidoria: 0800 777 1234 (Seg. a Sex., 8h às 18h) • Emergência 24h: 0800 777 0000
+      </p>
+      <small>
+        &copy; 2026 - <span id="ano-atual"></span> VidaPlena Saúde. Todos os direitos reservados.
+      </small>
+    </footer>
+
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>

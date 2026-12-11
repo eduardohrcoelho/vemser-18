@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="VidaPlena Saúde — Plano de saúde acessível com atendimento 24h, telemedicina e transparência contratual."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>VidaPlena Saúde — Plano de Saúde Acessível</title>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o conteúdo principal
+    </a>
+
+    <header class="container">
+      <nav aria-label="Menu principal">
+        <a href="./index.html" class="logo">
+          <img
+            src="./img/logo.svg"
+            alt=""
+            width="48"
+            height="48"
+          />
+          VidaPlena Saúde
+        </a>
+
+        <a href="./index.html" aria-current="page">Início</a>
+        <a href="./planos.html">Planos e Carências</a>
+        <a href="./contato.html">Cotação e Atendimento</a>
+      </nav>
+      <div class="barra-acessibilidade" role="region" aria-label="Controles de acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">
+          A+
+        </button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">
+          A-
+        </button>
+        <button type="button" id="btn-alto-contraste" aria-pressed="false">
+          Alto Contraste
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="container">
+      <section class="hero" aria-labelledby="titulo-principal">
+        <h1 id="titulo-principal">
+          Cuidado em saúde claro, humano e acessível para você e sua família
+        </h1>
+        <p>
+          Na VidaPlena Saúde, você conta com rede credenciada nacional, telemedicina 24 horas e
+          regras contratuais explicadas de forma simples e transparente.
+        </p>
+
+        <nav class="acoes-hero" aria-label="Ações rápidas">
+          <a href="./planos.html" class="btn btn-primario">Conhecer Planos e Carências</a>
+          <a href="./contato.html" class="btn btn-secundario">Solicitar Cotação</a>
+        </nav>
+
+        <figure class="destaque-imagem">
+          <img
+            id="imagem-saude"
+            src="./img/banner-atendimento.svg"
+            alt="Ilustração do cartão digital VidaPlena Saúde com confirmação de consultas e suporte médico 24 horas"
+            width="800"
+            height="400"
+          />
+          <button
+            type="button"
+            id="btn-filtro-imagem"
+            aria-label="Alternar filtro em escala de cinza na imagem"
+            aria-pressed="false"
+          >
+            Alternar Filtro da Imagem
+          </button>
+          <figcaption>
+            Atendimento digital integrado com autorização rápida de exames e consultas.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="secao-cards" aria-labelledby="titulo-diferenciais">
+        <h2 id="titulo-diferenciais">Diferenciais da VidaPlena Saúde</h2>
+
+        <article class="card">
+          <h3>Telemedicina Imediata 24h</h3>
+          <p>
+            Orientação médica por vídeo ou áudio com clínicos gerais sem sair de casa e sem cobrança
+            de coparticipação no pronto atendimento digital.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Rede Credenciada Acessível</h3>
+          <p>
+            Mais de 1.800 hospitais, clínicas e laboratórios parceiros com agendamento online e
+            infraestrutura adaptada.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Transparência nos Prazos</h3>
+          <p>
+            Tabela completa de carências e coberturas disponível antes da contratação, sem letras
+            miúdas ou termos ambíguos.
+          </p>
+        </article>
+      </section>
+
+      <section class="bloco-emergencia" aria-labelledby="titulo-emergencia">
+        <h2 id="titulo-emergencia">Central de Urgência e Emergência 24h</h2>
+        <p>
+          Para atendimento médico imediato ou liberação hospitalar de urgência, ligue gratuitamente
+          para nossa regulação médica: <strong>0800 777 0000</strong>.
+        </p>
+        <a href="./contato.html" class="btn btn-alerta">Abrir Atendimento Prioritário</a>
+      </section>
+    </main>
+
+    <footer class="container">
+      <p>
+        Ouvidoria: 0800 777 1234 (Seg. a Sex., 8h às 18h) • Emergência 24h: 0800 777 0000
+      </p>
+      <small>
+        &copy; 2026 - <span id="ano-atual"></span> VidaPlena Saúde. Todos os direitos reservados.
+      </small>
+    </footer>
+
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>
