@@ -1,54 +1,88 @@
+import Link from "next/link";
 import InfoCard from "@/components/InfoCard";
 
-export default function HomePage() {
+export default function TranspilacaoPage() {
   return (
-    <div className="space-y-10">
-      <section className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-700">
-          Mini site desenvolvido com Next.js App Router + Tailwind CSS
-        </p>
-        <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Fundamentos de TypeScript, React com Vite e Next.js
+    <div className="space-y-8">
+      <div>
+        <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
+          Rota /transpilacao
+        </span>
+        <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
+          Transpilação do TypeScript (TS) para JavaScript (JS)
         </h1>
-        <p className="max-w-3xl text-base leading-relaxed text-slate-600">
-          Este site reúne os principais conceitos da base moderna do front-end:
-          como o código TypeScript vira JavaScript para rodar no navegador, o
-          papel do React DOM e do React Router em projetos Vite e a arquitetura
-          do Next.js (App Router, Pages Router, Server e Client Components).
+        <p className="mt-3 max-w-3xl text-slate-600">
+          Navegadores executam JavaScript — não TypeScript. Por isso, antes de o
+          código chegar ao usuário, ele passa por uma etapa chamada{" "}
+          <strong className="text-slate-900">transpilação</strong>: o código em
+          um idioma de programação de alto nível (TS) é convertido em outro
+          idioma equivalente de alto nível (JS), removendo anotações de tipo,
+          interfaces e sintaxes exclusivas do TypeScript.
         </p>
-      </section>
+      </div>
 
-      <section aria-labelledby="titulo-temas">
-        <h2 id="titulo-temas" className="mb-4 text-xl font-bold text-slate-900">
-          Explore os temas
-        </h2>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="rounded-xl border border-slate-200 bg-slate-950 p-5 text-slate-100">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-indigo-300">
+            Código escrito em TypeScript (.ts)
+          </p>
+          <pre className="overflow-x-auto text-sm leading-relaxed">
+            <code>{`interface Usuario {
+  nome: string;
+  idade: number;
+}
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <InfoCard
-            etiqueta="Fundamentos"
-            titulo="Transpilação TS → JS"
-            descricao="Entenda por que navegadores não executam TypeScript diretamente e como tsc, Babel e SWC fazem essa conversão."
-            href="/transpilacao"
-            textoLink="Estudar transpilação"
-          />
-
-          <InfoCard
-            etiqueta="SPA"
-            titulo="React puro em Vite"
-            descricao="Estrutura de um projeto React sem framework full-stack: o papel do React DOM e do React Router (versão, uso e mantenedor)."
-            href="/react-vite"
-            textoLink="Ver React + Vite"
-          />
-
-          <InfoCard
-            etiqueta="Framework"
-            titulo="Estrutura do Next.js"
-            descricao="Diferenças entre App Router e Pages Router e quando usar Server Components ou Client Components."
-            href="/nextjs"
-            textoLink="Explorar Next.js"
-          />
+function saudar(usuario: Usuario): string {
+  return \`Olá, \${usuario.nome}!\`;
+}`}</code>
+          </pre>
         </div>
+
+        <div className="rounded-xl border border-slate-200 bg-slate-950 p-5 text-slate-100">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-emerald-300">
+            Resultado transpilado em JavaScript (.js)
+          </p>
+          <pre className="overflow-x-auto text-sm leading-relaxed">
+            <code>{`function saudar(usuario) {
+  return \`Olá, \${usuario.nome}!\`;
+}`}</code>
+          </pre>
+        </div>
+      </div>
+
+      <section className="grid gap-6 md:grid-cols-3">
+        <InfoCard
+          etiqueta="Oficial"
+          titulo="tsc (TypeScript Compiler)"
+          descricao="Faz tanto a checagem de tipos (type checking) quanto a emissão dos arquivos .js e declarações de tipo (.d.ts)."
+        />
+        <InfoCard
+          etiqueta="Velocidade"
+          titulo="SWC e esbuild"
+          descricao="Transpiladores modernos escritos em Rust/Go que apenas removem os tipos para gerar JS muito mais rápido durante o build."
+        />
+        <InfoCard
+          etiqueta="Compatibilidade"
+          titulo="Babel"
+          descricao="Converte TS e JS moderno em versões compatíveis com navegadores antigos; costuma ser usado junto com tsc apenas para checar tipos."
+        />
       </section>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+        <strong>Ponto-chave:</strong> a checagem de tipos acontece somente no
+        desenvolvimento e no build. Em tempo de execução no navegador, os tipos
+        já não existem — por isso frameworks como Next.js combinam transpilação
+        rápida com validação de tipos via TypeScript.
+      </div>
+
+      <div className="flex justify-between border-t border-slate-200 pt-6">
+        <Link href="/" className="text-sm font-semibold text-slate-600 hover:text-slate-900">
+          ← Voltar ao Início
+        </Link>
+        <Link href="/react-vite" className="text-sm font-semibold text-indigo-700 hover:text-indigo-900">
+          Próximo: React + Vite →
+        </Link>
+      </div>
     </div>
   );
 }
